@@ -1,0 +1,17 @@
+class Product:
+
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def total_value(self):
+        return self.price * self.quantity
+
+
+if __name__ == '__main__':
+    product_oil = Product("Олива 5W-30", 450, 10)
+    product_filter = Product("Фільтр", 120, 25)
+
+    print(f"Вартість залишку {product_oil.name} становить {product_oil.total_value()} грн.")
+    print(f"Вартість залишку {product_filter.name} становить {product_filter.total_value()} грн.")
