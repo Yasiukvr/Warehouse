@@ -8,6 +8,17 @@ class Product:
     def total_value(self):
         return self.price * self.quantity
 
+    def sell(self, amount):
+        if (amount <= 0
+                or self.quantity < amount):
+            return False
+
+        self.quantity -= amount
+        return True
+
+    def __str__(self):
+        return f"{self.name}: {self.quantity} шт. по {self.price:.2f} грн"
+
 
 if __name__ == '__main__':
     product_oil = Product("Олива 5W-30", 450, 10)
