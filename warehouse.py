@@ -20,6 +20,29 @@ class Product:
         return f"{self.name}: {self.quantity} шт. по {self.price:.2f} грн"
 
 
+class Warehouse:
+
+    def __init__(self):
+        self.products = []
+
+    def add_product(self, product):
+        self.products.append(product)
+
+    def total_value(self):
+
+        total = 0
+        for product in self.products:
+            total += product.total_value()
+
+        return total
+
+    def find(self, name):
+
+        for product in self.products:
+            if product.name == name:
+                return product
+        return None
+
 if __name__ == '__main__':
     product_oil = Product("Олива 5W-30", 450, 10)
     product_filter = Product("Фільтр", 120, 25)
